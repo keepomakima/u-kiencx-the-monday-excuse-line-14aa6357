@@ -30,14 +30,20 @@ OUTPUT_DIR = "/output"
 ENTRY_PATH = "/output/entry.txt"
 
 
-def main() -> int:
+def validate_entry(text: str) -> int:
     # Gate: /output/entry.txt must be UTF-8 text of 1 to 160 characters,
     # counted as Unicode code points, and not only white space.
-    if not (1 <= len(TEXT) <= 160):
-        print(f"entry length {len(TEXT)} outside 1-160", file=sys.stderr)
+    if not (1 <= len(text) <= 160):
+        print(f"entry length {len(text)} outside 1-160", file=sys.stderr)
         return 1
-    if not TEXT.strip():
+    if not text.strip():
         print("entry is only white space", file=sys.stderr)
+        return 1
+    return 0
+
+
+def main() -> int:
+    if validate_entry(TEXT) != 0:
         return 1
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(ENTRY_PATH, "w", encoding="utf-8", newline="\n") as f:
